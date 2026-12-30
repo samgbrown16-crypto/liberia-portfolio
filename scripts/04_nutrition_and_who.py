@@ -9,8 +9,8 @@ out_dir.mkdir(parents=True, exist_ok=True)
 datasets = {
     "port_activity": "liberia-daily-port-activity-data-and-shipment-estimates.csv",
     "tb_indicators": "tuberculosis_indicators_lbr.csv",
-    "nutrition_gho": "nutrition_gho_lbr.csv",
-    "who_general": "who_indicators_lbr.csv",
+    "nutrition_gho": "nutrition_indicators_lbr.csv",
+    "who_general": "world_health_statistics_indicators_lbr.csv",
 }
 
 audit_rows = []
@@ -38,4 +38,5 @@ for name, filename in datasets.items():
 
 pd.DataFrame(audit_rows).to_csv(out_dir / "dataset_audit_summary.csv", index=False)
 print("Saved outputs/dataset_audit_summary.csv")
+
 
