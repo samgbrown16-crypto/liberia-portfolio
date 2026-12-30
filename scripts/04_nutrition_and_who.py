@@ -1,7 +1,7 @@
 ﻿from pathlib import Path
 import pandas as pd
 
-base_dir = Path(__file__).resolve().parent
+base_dir = Path(__file__).resolve().parent.parent
 raw_dir = base_dir / "data" / "raw"
 out_dir = base_dir / "outputs"
 out_dir.mkdir(parents=True, exist_ok=True)
@@ -38,3 +38,4 @@ for name, filename in datasets.items():
 
 pd.DataFrame(audit_rows).to_csv(out_dir / "dataset_audit_summary.csv", index=False)
 print("Saved outputs/dataset_audit_summary.csv")
+
